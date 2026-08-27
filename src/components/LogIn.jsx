@@ -361,6 +361,20 @@ const LogIn = () => {
 
                         </button>
 
+                        {/* SignUp link */}
+                    <div className="mt-8 text-center">
+                        <p className="text-sm text-slate-500">
+                             Have no account?{" "}
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    navigate("/signup")
+                                }
+                                className="font-semibold text-emerald-600 hover:text-emerald-700"
+                            >Sign Up</button>
+                        </p>
+                    </div>
+
                     </form>
 
 

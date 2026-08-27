@@ -36,6 +36,7 @@ function App() {
 
             </Route>
 
+            <Route path='/' element={<LogIn/>}/>
             <Route path='/login' element={<LogIn/>}/>
             <Route path='/signup' element={<SignUp/>}/>
             <Route path='/not-authorised' element={<NotAuthorised/>}/>

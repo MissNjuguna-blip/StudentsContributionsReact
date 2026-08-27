@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "./context/api/api";
+import { AuthContext } from "./context/AuthContext";
 
 const SignUp = () => {
     const [username, setUsername] = useState("");
@@ -18,6 +19,8 @@ const SignUp = () => {
         useState(false);
 
     const navigate = useNavigate();
+    const { setToken, setUser } = useContext(AuthContext);
+
 
     const handleSignup = async (e) => {
         e.preventDefault();
@@ -25,26 +28,67 @@ const SignUp = () => {
         setError("");
         setSuccess("");
 
-        // Check passwords
         if (password !== confirmPassword) {
             setError("Passwords do not match.");
             setLoading(false);
             return;
         }
 
-        // Prepare data for backend
         const data = {
-            username,
+            username: username.trim(),
             password,
             phone_number: phoneNumber,
         };
 
         try {
-            const res = await api.post("core/register/", data);
+            // Create account
+            await api.post("core/register/", data);
 
-            console.log("Signup response:", res.data);
+            // Automatically login
+            const loginRes = await api.post(
+                "core/login/",
+                {
+                    username: username.trim(),
+                    password: password,
+                }
+            );
 
-            setSuccess("Admin account created successfully!");
+            const {
+                access,
+                refresh,
+                user,
+            } = loginRes.data;
+
+            // User information
+            const userData = {
+                id: user.id,
+                username: user.username,
+                role: "admin",
+            };
+
+            // Update AuthContext
+            setToken(access);
+            setUser(userData);
+
+            // Save authentication
+            localStorage.setItem(
+                "access_token",
+                access
+            );
+
+            localStorage.setItem(
+                "refresh",
+                refresh
+            );
+
+            localStorage.setItem(
+                "user",
+                JSON.stringify(userData)
+            );
+
+            setSuccess(
+                "Admin account created successfully!"
+            );
 
             // Clear form
             setUsername("");
@@ -54,21 +98,35 @@ const SignUp = () => {
 
             // Go directly to dashboard
             setTimeout(() => {
-                navigate("/admin-dashboard");
-            }, 1500);
+                navigate("/admin-dashboard", {
+                    replace: true,
+                });
+            }, 1000);
 
         } catch (error) {
             console.error("Signup error:", error);
 
-            if (error.response?.data?.error) {
-                setError(error.response.data.error);
+            if (error.response) {
+                setError(
+                    error.response.data?.error ||
+                    error.response.data?.detail ||
+                    "Unable to create account. Please try again."
+                );
+            } else if (error.request) {
+                setError(
+                    "Unable to connect to the server. Please check your connection."
+                );
             } else {
-                setError("Unable to create account. Please try again.");
+                setError(
+                    "Something went wrong. Please try again."
+                );
             }
+
         } finally {
             setLoading(false);
         }
     };
+
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 flex items-center justify-center px-4 py-8">

@@ -73,7 +73,7 @@ const RegisterStudents = () => {
         try {
 
             const res = await api.post(
-                "students/",
+                "students/students/",
                 data
             );
 

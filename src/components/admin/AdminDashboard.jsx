@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../context/api/api";
+import { Link } from "react-router-dom";
 
 const AdminDashboard = () => {
     const [dashboard, setDashboard] = useState(null);

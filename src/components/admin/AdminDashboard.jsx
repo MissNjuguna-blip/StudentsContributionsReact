@@ -953,7 +953,7 @@ const AdminDashboard = () => {
 
 
                     <a
-                        href="/admin-dashboard/register-student"
+                        href="register-student"
                         className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-blue-300 hover:shadow-md transition group"
                     >
 
@@ -997,7 +997,7 @@ const AdminDashboard = () => {
 
 
                     <a
-                        href="/admin-dashboard/view-student"
+                        href="view-student"
                         className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-purple-300 hover:shadow-md transition group"
                     >
 

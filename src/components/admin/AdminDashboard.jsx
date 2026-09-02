@@ -952,92 +952,73 @@ const AdminDashboard = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
 
-                    <a
-                        href="register-student"
-                        className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-blue-300 hover:shadow-md transition group"
-                    >
+                    <Link
+                    to="/admin-dashboard/register-student"
+                    className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-blue-300 hover:shadow-md transition group"
+                >
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                        <i className="bi bi-person-plus text-xl"></i>
+                    </div>
 
-                        <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+                    <h3 className="font-bold text-slate-800 mt-4">
+                        Register Student
+                    </h3>
 
-                            <i className="bi bi-person-plus text-xl"></i>
+                    <p className="text-xs text-slate-400 mt-1">
+                        Add a new student
+                    </p>
+                </Link>
 
-                        </div>
+                <Link
+                    to="/admin-dashboard/register-contribution"
+                    className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-emerald-300 hover:shadow-md transition group"
+                >
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                        <i className="bi bi-cash-stack text-xl"></i>
+                    </div>
 
-                        <h3 className="font-bold text-slate-800 mt-4">
-                            Register Student
-                        </h3>
+                    <h3 className="font-bold text-slate-800 mt-4">
+                        Record Contribution
+                    </h3>
 
-                        <p className="text-xs text-slate-400 mt-1">
-                            Add a new student
-                        </p>
+                    <p className="text-xs text-slate-400 mt-1">
+                        Record a student payment
+                    </p>
+                </Link>
 
-                    </a>
+                <Link
+                    to="/admin-dashboard/view-student"
+                    className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-purple-300 hover:shadow-md transition group"
+                >
+                    <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+                        <i className="bi bi-people text-xl"></i>
+                    </div>
 
+                    <h3 className="font-bold text-slate-800 mt-4">
+                        View Students
+                    </h3>
 
-                    <a
-                        href="/admin-dashboard/register-contribution"
-                        className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-emerald-300 hover:shadow-md transition group"
-                    >
+                    <p className="text-xs text-slate-400 mt-1">
+                        Manage registered students
+                    </p>
+                </Link>
 
-                        <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+                <Link
+                    to="/admin-dashboard/view-contribution"
+                    className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-orange-300 hover:shadow-md transition group"
+                >
+                    <div className="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
+                        <i className="bi bi-receipt text-xl"></i>
+                    </div>
 
-                            <i className="bi bi-cash-stack text-xl"></i>
+                    <h3 className="font-bold text-slate-800 mt-4">
+                        Contributions
+                    </h3>
 
-                        </div>
-
-                        <h3 className="font-bold text-slate-800 mt-4">
-                            Record Contribution
-                        </h3>
-
-                        <p className="text-xs text-slate-400 mt-1">
-                            Record a student payment
-                        </p>
-
-                    </a>
-
-
-                    <a
-                        href="view-student"
-                        className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-purple-300 hover:shadow-md transition group"
-                    >
-
-                        <div className="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
-
-                            <i className="bi bi-people text-xl"></i>
-
-                        </div>
-
-                        <h3 className="font-bold text-slate-800 mt-4">
-                            View Students
-                        </h3>
-
-                        <p className="text-xs text-slate-400 mt-1">
-                            Manage registered students
-                        </p>
-
-                    </a>
-
-
-                    <a
-                        href="/admin-dashboard/view-contribution"
-                        className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-orange-300 hover:shadow-md transition group"
-                    >
-
-                        <div className="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
-
-                            <i className="bi bi-receipt text-xl"></i>
-
-                        </div>
-
-                        <h3 className="font-bold text-slate-800 mt-4">
-                            Contributions
-                        </h3>
-
-                        <p className="text-xs text-slate-400 mt-1">
-                            View contribution records
-                        </p>
-
-                    </a>
+                    <p className="text-xs text-slate-400 mt-1">
+                        View contribution records
+                    </p>
+                </Link>
 
                 </div>
 
